@@ -1,7 +1,7 @@
 import "./index.css";
 import { Button } from "./components/ui/button";
 import { Footer } from "./components/ui/footer";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Editor from '@monaco-editor/react';
 import axios from "axios";
 
@@ -10,7 +10,6 @@ import axios from "axios";
 const BACKEND_URL = "http://localhost:3000";
 
 export function App() {
-  // const textRef = useRef<HTMLTextAreaElement>(null);
   const [code, setCode] = useState("");
   const [status,setStatus] = useState("");
   const [output,setOutput] = useState("");

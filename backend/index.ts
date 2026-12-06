@@ -8,7 +8,9 @@ app.use(express.json());
 
 app.use(cors());
 
-const client = createClient();
+const client = createClient({
+     url: process.env.REDIS_URL || "redis://localhost:6379",
+});
 client.connect();
 
 
@@ -16,7 +18,7 @@ app.post ("/submit",async (req,res) => {
     const language = req.body.language;
     const code = req.body.code;
     const input = req.body.input;
-    console.log("SUBMIT endpoint received input:", input);
+    // console.log("received input", input);
     
     
         try {

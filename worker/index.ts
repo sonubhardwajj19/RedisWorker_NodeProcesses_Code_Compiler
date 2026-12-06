@@ -4,7 +4,7 @@ import { spawn } from "child_process";
 import { prisma } from "./db";
 import { pathToFileURL } from "url";
  
- const client = createClient();
+ const client = createClient({});
   client.connect()
     .then( async()=>{
         while(1){

@@ -3,9 +3,7 @@ using namespace std;
 
 int main () {
 
-    for (int i=0; i<10; i++){
-        cout << "Ayush i love u " << en
+    for (int i=0;i<10;i++){
+        cout<< "hello there " << i << endl;
     }
-
-    return 0;
 }
