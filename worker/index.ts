@@ -19,7 +19,8 @@ import { pathToFileURL } from "url";
            const language = parsedResponse.language;
            const submissionId = parsedResponse.submissionId;
            const input = parsedResponse.input;
-    
+           
+           console.log(`Received submission ${submissionId} (${language})`);  // input compilation request received
 
            let finalOutput = "";
            let compilerError = "";
@@ -46,6 +47,8 @@ import { pathToFileURL } from "url";
                             }
                          })
           } else {
+
+           console.log(`Processing submission ${submissionId}`);  // compilation process starts 
 
            if(language === "cpp") {
             const filePath = __dirname + "/code/code.cpp";
@@ -79,6 +82,7 @@ import { pathToFileURL } from "url";
             })
             
             if(exitCodeCompiler !==0){
+                console.log(`Finished submission ${submissionId} (compile error)`);
                 continue;
             }
 
@@ -223,7 +227,7 @@ import { pathToFileURL } from "url";
             })
 
            }
-
+          console.log(`Finished submission ${submissionId}`);
           }
 
         }
